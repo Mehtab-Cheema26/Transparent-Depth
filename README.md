@@ -2,9 +2,26 @@
 
 CSC 478 code and experiment records for studying whether transparent-object
 masks improve metric depth grounding without task-specific network training.
-Grounding DINO/SAM 2.1 generate masks; DA3 Mono supplies depth; global
-alignment or AnchorD uses retained sensor measurements. The final report
-is maintained and submitted separately, with no report LaTeX in this repository.
+Grounding DINO and SAM 2.1 generate masks; Depth Anything 3 (DA3 Mono) and
+Depth Pro supply depth priors; global alignment or AnchorD grounds predictions
+to retained sensor measurements. The final report is maintained and submitted
+separately, with no report LaTeX in this repository.
+
+## TL;DR & Key Findings
+
+Masking helps when the depth sensor is heavily corrupted on glass (TransCG L515
+under global alignment), but does not reliably help everywhere and hurts
+AnchorD on ClearGrasp D415/D435. Across all tested groups, aligned DA3 Mono
+outperforms aligned Depth Pro.
+
+| Area | Headline result |
+| --- | --- |
+| Zero-shot masks (39 unseen TransCG scenes, 780 frames) | **34.58% mean IoU** (72.82% precision, 36.16% recall, 160 empty); D435 39.80% vs. L515 29.35% ([details](results/expanded_52/MASK_QUALITY.md)) |
+| TransCG L515 depth (76 dev frames, corrected units) | Global alignment glass MAE drops **5.155 → 3.817 cm** (−1.338 cm, 95% CI [−1.903, −0.827]); AnchorD radius-3 mask is inconclusive: 3.660 → 3.462 cm (−0.197 cm, [−0.426, +0.016]) ([details](results/transcg_metric_l515_v1/README.md)) |
+| ClearGrasp real frames (286 frames, D415/D435) | Unmasked AnchorD (1.64 cm) beats unmasked global (2.37 cm); hiding masked sensor readings worsens AnchorD by **+0.69 cm** ([+0.57, +0.82]) ([details](results/cleargrasp_results/README.md)) |
+| Depth Pro vs. DA3 Mono (same frames/masks) | Unaligned Depth Pro has 23–64 cm MAE on these close-range scenes; after sensor alignment, **DA3 Mono beats Depth Pro** across all 5 camera/dataset groups ([details](results/depthpro/README.md)) |
+
+![Corrected L515 paired comparisons with uncertainty](results/transcg_metric_l515_v1/corrected_l515_comparisons.png)
 
 ## Run and verify
 
