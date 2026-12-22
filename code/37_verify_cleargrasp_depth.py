@@ -35,7 +35,8 @@ def digest_json(value):
 
 
 def text_hashes(name):
-    raw = (ROOT / name).read_bytes()
+    from historical_source import source_bytes
+    raw = source_bytes(name)
     lf = raw.replace(b"\r\n", b"\n")
     # The two labs recorded Windows and Linux checkouts. Only newline variants
     # are allowed; substantive source/manifest changes still fail verification.

@@ -65,6 +65,8 @@ def main():
     frozen = cm.settings()
     diagnostic = cm.module("19_diagnose_masks")
     models, versions = diagnostic.load_models(frozen)
+    from secure_models import retired_inference
+    retired_inference()
     import torch
     import anchord
     import da3_runtime

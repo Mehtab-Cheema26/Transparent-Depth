@@ -80,6 +80,8 @@ def main():
             d[f"mask:{m}"] = ac.digest_file(os.path.join(a.mask_root, m, k + ".png"))
         inputs[k] = d
 
+    from secure_models import retired_inference
+    retired_inference()
     import jax, anchord
     import anchord.anchord as anchord_module
     from anchord import AnchorD

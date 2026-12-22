@@ -1,7 +1,7 @@
 """Person A's Grounding DINO + SAM 2 masks and per-camera quality scores.
 
-Install after the project's CUDA PyTorch installation:
-  python -m pip install transformers==4.57.1 pillow opencv-python pandas
+Historical inference is retired; use secure_inference.py and see SECURITY.md.
+Data checking and scoring existing masks remain available.
 Run from code/ once for each prompt (glass, transparent bottle, plastic cup):
   python 11_predict_masks.py --prompt glass --limit 2
   python 11_predict_masks.py --prompt glass
@@ -125,6 +125,9 @@ def predict(image, args, detector_processor, detector, sam_processor, sam, trace
 
 def main():
     args = parse_args()
+    if not args.check_data and not args.score_only:
+        from secure_models import retired_inference
+        retired_inference()
     root = Path(__file__).resolve().parent.parent
     manifest, data_root, name, config, protocol = run_identity(root, args)
     rows = manifest[:args.limit] if args.limit else manifest
@@ -161,6 +164,8 @@ def main():
         raise SystemExit(f"{len(pending)} masks are missing in {folder}")
 
     if pending:
+        from secure_models import retired_inference
+        retired_inference()
         import torch
         import transformers
         from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection, Sam2Processor, Sam2Model

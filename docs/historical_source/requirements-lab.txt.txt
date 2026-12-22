@@ -1,0 +1,18 @@
+# Recorded direct depth-environment versions plus the fixed segmentation API.
+# Python 3.12 / Linux. Install PyTorch 2.8.0 + torchvision 0.23.0 from cu126 first.
+# This is not a claim of cross-platform or fresh-environment numerical equivalence.
+numpy==1.26.4
+scipy==1.17.1
+pandas==3.0.6
+opencv-python==4.11.0.86
+matplotlib==3.11.2
+pillow==13.0.0
+tabulate==0.10.0
+tqdm==4.70.1
+jax[cuda12]==0.7.1
+jaxlib==0.7.1
+jaxlie==1.5.0
+jax_dataclasses==1.6.3
+jaxls @ git+https://github.com/brentyi/jaxls.git@50a58be88c5ef74532f09e3f55268b4f02c490e3
+depth-anything-3 @ git+https://github.com/ByteDance-Seed/Depth-Anything-3.git@10c00f31ea73211019a3095226d60627922bb9d9
+transformers==4.57.1

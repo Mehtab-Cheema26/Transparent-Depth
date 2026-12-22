@@ -92,6 +92,8 @@ def check_gpu_idle():
 
 
 def load_models(settings):
+    from secure_models import retired_inference
+    retired_inference()
     check_gpu_idle()
     import torch
     import transformers

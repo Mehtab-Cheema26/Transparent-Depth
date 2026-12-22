@@ -8,6 +8,11 @@ is maintained and submitted separately, with no report LaTeX in this repository.
 
 ## Run and verify
 
+For new mask or Depth Pro image inference, use the [supported runtime and model
+loading guide](SECURITY.md). Historical GPU inference runners are retired because
+their frozen dependencies have known vulnerabilities. Saved results remain
+available for offline verification; new inference writes separate outputs.
+
 See [REPRODUCING.md](REPRODUCING.md) for dependencies, commands and validation
 limits. Raw datasets, model weights, environments and full lab depth arrays
 are excluded from Git. Preserve the existing manifests and saved outputs.

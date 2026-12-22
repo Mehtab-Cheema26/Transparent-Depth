@@ -1,0 +1,11 @@
+# Supported model runtime. CUDA/CPU wheels must come from the official PyTorch index.
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.27.1
+huggingface-hub==2.8.0
+safetensors==0.8.0
+packaging==26.4
+# The PyTorch wheel index also offers an outdated setuptools; override it here.
+setuptools==84.2.1
+pillow==13.0.0
+numpy==1.26.4

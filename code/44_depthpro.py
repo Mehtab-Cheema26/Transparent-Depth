@@ -63,6 +63,8 @@ def transcg_frames(data_roots):
 
 class DepthPro:
     def __init__(self, device):
+        from secure_models import retired_inference
+        retired_inference()
         import torch, transformers
         from transformers import AutoImageProcessor, DepthProForDepthEstimation
         if device == "cuda" and not torch.cuda.is_available():

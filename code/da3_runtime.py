@@ -11,6 +11,8 @@ SOURCE_REVISION = "10c00f31ea73211019a3095226d60627922bb9d9"
 
 
 def checkpoint(online=False):
+    from secure_models import check_runtime
+    check_runtime()
     from huggingface_hub import snapshot_download
     path = Path(snapshot_download(repo_id=MODEL_ID, revision=MODEL_REVISION,
                                  allow_patterns=["config.json", "model.safetensors"],
@@ -32,6 +34,8 @@ def source_identity():
 
 
 def load(device="cuda"):
+    from secure_models import retired_inference
+    retired_inference()
     source = source_identity()
     path, weights = checkpoint(online=False)
     from depth_anything_3.utils.logger import LOG_LEVELS, logger

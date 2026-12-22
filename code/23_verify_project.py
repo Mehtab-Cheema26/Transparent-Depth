@@ -84,7 +84,8 @@ def verify_controlled():
         require(identity[field] == reference_identity[field], f"Pilot differs from passing controls: {field}")
     require(read(control / "report.json")["passed"], "Archived GPU controls did not pass")
     for name, expected_hash in identity["code_sha256"].items():
-        data = (ROOT / "code" / name).read_bytes()
+        from historical_source import source_bytes
+        data = source_bytes("code/" + name)
         import hashlib
         candidates = {hashlib.sha256(value).hexdigest() for value in (data, data.replace(b"\r\n", b"\n"))}
         require(expected_hash in candidates, f"Inference source differs: {name}")

@@ -73,6 +73,8 @@ def main():
     frozen = cm.settings()
     diagnostic = cm.module("19_diagnose_masks")
     models, versions = diagnostic.load_models(frozen)
+    from secure_models import retired_inference
+    retired_inference()
     import torch
     torch.ones(1,device="cuda")
     if os.environ["XLA_FLAGS"]!=FLAGS:

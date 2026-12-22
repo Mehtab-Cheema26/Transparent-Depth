@@ -38,7 +38,9 @@ def read(name):
 
 
 def canonical_digest(path):
-    return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+    from historical_source import source_bytes
+    raw = source_bytes(Path(path).relative_to(REPO).as_posix())
+    return hashlib.sha256(raw.replace(b'\r\n', b'\n')).hexdigest()
 
 
 def json_digest(value):

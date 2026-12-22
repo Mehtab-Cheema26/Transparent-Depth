@@ -1,5 +1,11 @@
 # Current offline checks
 
+New inference uses the [supported runtime](SECURITY.md). The historical GPU
+commands and version freezes further below are archival context and must not
+be used to install or run the affected environment. Model/AnchorD inference
+entry points now reject those runs. Offline verification checks preserved
+source text against the original receipts; numerical results are unchanged.
+
 Run these from the repository root with the project dependencies installed:
 
 ```bash

@@ -1,0 +1,23 @@
+{
+  "source_commit": "bcb1b180aca99dfdd7dec82dc7bad8e6cfd11abd",
+  "canonical_lf_sha256": {
+    "code/11_predict_masks.py": "7cfaa5c738a92d189e7303dbfd396cf167f307da02d38d09df3f8ec15d726388",
+    "code/19_diagnose_masks.py": "03a394c0be6b65bfdd8c29160edf5947876674a884b4c723ee056d9b36ff0e2b",
+    "code/19_anchord_controlled.py": "3cea6e567cf6929f35c7a71c4727c02283a70b8e296f448155e73ab69153f1f3",
+    "code/25_cleargrasp_da3_cache.py": "4abc5e5344c9687386267e613d3cd4a8d169a7be34dc985a74ee059c921fc8cd",
+    "code/26_cleargrasp_anchord.py": "59bbb8e2381794872eff4c46882b06bdc29c21b5208301745e8b0ab31164036b",
+    "code/31_time_pipeline.py": "8ce280da8d583f1889e3ca1bdd0a3975b75ef23d97605efe7b8436e21f977ee7",
+    "code/34_cache_transcg_da3.py": "ac1a59e063b8ba40ec523dfe82b9247aecd9a2cfaa4171ef02d11165b8e329b9",
+    "code/39_run_transcg_metric_smoke.py": "597c8e197eaf91b7da2b78bb965f8c83297136a87dcb5927cf8562f0067ccfd5",
+    "code/41_run_transcg_metric_pilot.py": "94fb406b0205c9e4460e1394c0d4d88c35cf651183050df261717eb7a04b4ad0",
+    "code/44_time_metric_pipeline.py": "e386ff5b241f8fcab3b4d27cbf8d8895be84ff6c2a3bbd6618b2ebfa109c74c5",
+    "code/44_depthpro.py": "5eb056a3e3d5dcf09cc338bd0f42962e71480a8c47a319a309652fe0dc658697",
+    "code/da3_runtime.py": "ff4a96f9c834e2b778726d0ef35c8522654d8a8bb3a117c1ce5246c08785c9ce",
+    "code/33_cache_mask_models.py": "ab47dfa9bfcdeb809f372de04ca6ca8dccbda6105f8cdba4c484b16a8c0e589b",
+    "requirements-lab.txt": "3c69181f079500891c0293390ff62cf0ff2dd8bddf2e0c50e265b74cc5b3b187",
+    "setup_lab.sh": "bf24b7e922ac90422409749f8466606dd19c4cb99c1bf755e9b969b931ce7e81",
+    "code/run_depthpro.sh": "b5921b1f5901c264e528a10bac267adbb6d0d35b4a772550ad07df66c55e18c2",
+    "code/run_cleargrasp_masks.sh": "98e267a2e8e7df12169702dbb06d3f022bdeaa1ca510a584f0a4ae04fb8e56b6",
+    "code/setup_depth_checks.sh": "eaab98b6fad1f1f230598146d6d5465a777c24bc4c65a9eda642eca311d5b948"
+  }
+}

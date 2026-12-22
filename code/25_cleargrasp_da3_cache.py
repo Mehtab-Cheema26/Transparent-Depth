@@ -29,6 +29,8 @@ def main():
     print(f"{len(frames) - len(todo)} cached, {len(todo)} to make -> {out}", flush=True)
     if not todo:
         return
+    from secure_models import retired_inference
+    retired_inference()
     from anchord.models import get_da3
     da3 = get_da3(model="mono", device=a.device)
     for n, r in enumerate(todo, 1):

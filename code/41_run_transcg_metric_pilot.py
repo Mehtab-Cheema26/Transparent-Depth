@@ -63,6 +63,8 @@ def main():
 
     # This account overlays PyTorch's CUDA dependencies from the original venv.
     # Load them before JAX, as in the successful recorded setup/timing checks.
+    from secure_models import retired_inference
+    retired_inference()
     import torch
     if torch.__version__ != "2.8.0+cu126" or not torch.cuda.is_available():
         raise RuntimeError("Requires the recorded PyTorch 2.8.0+cu126 CUDA environment")

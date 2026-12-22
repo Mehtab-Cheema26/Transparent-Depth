@@ -32,6 +32,8 @@ def verify(folder):
             source = ROOT / 'code' / name
             canonical = lambda p: hashlib.sha256(p.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
             if not source.is_file() or canonical(source) != expected:
+                source = ROOT / 'docs/historical_source' / (name + '.txt')
+            if not source.is_file() or canonical(source) != expected:
                 source = folder / 'source_snapshot' / name
             if not source.is_file() or canonical(source) != expected:
                 raise ValueError(f'Recorded source version is unavailable: {name}')

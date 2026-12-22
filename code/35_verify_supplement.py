@@ -28,7 +28,8 @@ def digest(data):
 sha = digest
 
 def committed(name):
-    data = (ROOT / name).read_bytes()
+    from historical_source import source_bytes
+    data = source_bytes(name)
     # Hash source text with the LF bytes recorded by Git and the Linux runs.
     # PNGs and score CSVs use their original bytes through `content` instead.
     return data.replace(b"\r\n", b"\n")

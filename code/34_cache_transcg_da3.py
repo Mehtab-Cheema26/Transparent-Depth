@@ -28,6 +28,8 @@ def main():
         parser.error("--data-root is required for prediction")
     import cv2
     import numpy as np
+    from secure_models import retired_inference
+    retired_inference()
     import torch
     import common
     if cm.sha256(cm.ROOT / "manifest.json") != MANIFEST_SHA256:
